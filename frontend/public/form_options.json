@@ -1,0 +1,141 @@
+{
+  "term_months": [
+    36,
+    60
+  ],
+  "purpose": [
+    "debt_consolidation",
+    "credit_card",
+    "home_improvement",
+    "other",
+    "major_purchase",
+    "small_business",
+    "car",
+    "medical",
+    "moving",
+    "vacation",
+    "house",
+    "wedding",
+    "renewable_energy",
+    "educational"
+  ],
+  "home_ownership": [
+    "MORTGAGE",
+    "RENT",
+    "OWN",
+    "OTHER",
+    "NONE",
+    "ANY"
+  ],
+  "verification_status": [
+    "Verified",
+    "Source Verified",
+    "Not Verified"
+  ],
+  "application_type": [
+    "Individual"
+  ],
+  "addr_state": [
+    "CA",
+    "NY",
+    "TX",
+    "FL",
+    "IL",
+    "NJ",
+    "PA",
+    "GA",
+    "OH",
+    "VA",
+    "NC",
+    "MI",
+    "MA",
+    "AZ",
+    "MD",
+    "WA",
+    "CO",
+    "MN",
+    "MO",
+    "CT",
+    "NV",
+    "IN",
+    "WI",
+    "OR",
+    "TN",
+    "AL",
+    "LA",
+    "SC",
+    "KY",
+    "OK",
+    "KS",
+    "AR",
+    "UT",
+    "NM",
+    "HI",
+    "NH",
+    "WV",
+    "RI",
+    "MS",
+    "DC",
+    "MT",
+    "DE",
+    "AK",
+    "WY",
+    "SD",
+    "VT",
+    "NE",
+    "ND",
+    "ME",
+    "IA",
+    "ID"
+  ],
+  "feature_ranges": {
+    "annual_inc": [
+      17550.0,
+      250000.0
+    ],
+    "loan_amnt": [
+      500.0,
+      35000.0
+    ],
+    "dti": [
+      0.0,
+      36.51
+    ],
+    "fico_mid": [
+      662.0,
+      797.0
+    ],
+    "revol_util": [
+      0.0,
+      98.1
+    ]
+  },
+  "example_application": {
+    "annual_inc": 65000.0,
+    "loan_amnt": 15000.0,
+    "term_months": 36,
+    "purpose": "debt_consolidation",
+    "emp_length": 6.0,
+    "home_ownership": "MORTGAGE",
+    "verification_status": "Verified",
+    "application_type": "Individual",
+    "addr_state": "CA",
+    "dti": 18.5,
+    "fico_score": 700.0,
+    "revol_util": 48.0,
+    "revol_bal": 12000.0,
+    "delinq_2yrs": 0.0,
+    "inq_last_6mths": 1.0,
+    "open_acc": 10.0,
+    "total_acc": 24.0,
+    "pub_rec": 0.0,
+    "pub_rec_bankruptcies": 0.0,
+    "tax_liens": 0.0,
+    "acc_now_delinq": 0.0,
+    "delinq_amnt": 0.0,
+    "chargeoff_within_12_mths": 0.0,
+    "mths_since_last_delinq": null,
+    "mths_since_last_record": null,
+    "credit_history_years": 14.0
+  }
+}

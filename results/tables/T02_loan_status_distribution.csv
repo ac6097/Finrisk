@@ -1,0 +1,11 @@
+﻿field,value,count,share,financial_interpretation
+loan_status,Fully Paid,1076751,0.476291,正常还清，负样本
+loan_status,Current,878317,0.388515,仍在还款，结果未明，排除
+loan_status,Charged Off,268559,0.118795,核销坏账，正样本
+loan_status,Late (31-120 days),21467,0.009496,逾期31-120天，结果未明，排除
+loan_status,In Grace Period,8436,0.003732,宽限期，结果未明，排除
+loan_status,Late (16-30 days),4349,0.001924,逾期16-30天，结果未明，排除
+loan_status,Does not meet the credit policy. Status:Fully Paid,1988,0.000879,早期不满足信贷政策但已还清，负样本
+loan_status,Does not meet the credit policy. Status:Charged Off,761,0.000337,早期不满足信贷政策且已核销，正样本
+loan_status,Default,40,1.8e-05,已违约（仅40条），按定义计入正样本
+loan_status,<MISSING>,33,1.5e-05,

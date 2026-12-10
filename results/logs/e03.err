@@ -1,0 +1,33 @@
+2026-12-02 18:16:09,316 | INFO    | E03 | train=403028 (14.56% default) select=57575 eval=28789 test=57575 features=29
+2026-12-02 18:17:25,762 | INFO    | E03 | trained logistic_regression | AUC=0.6580 KS=0.2328 Brier=0.2187
+2026-12-02 18:29:06,343 | INFO    | E03 | trained random_forest | AUC=0.6546 KS=0.2306 Brier=0.2031
+2026-12-02 18:33:41,658 | INFO    | E03 | trained xgboost | AUC=0.6692 KS=0.2467 Brier=0.1231
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+2026-12-02 18:35:49,562 | INFO    | E03 | trained lightgbm | AUC=0.6666 KS=0.2449 Brier=0.1234
+2026-12-02 18:35:49,568 | INFO    | E03 | selected model: xgboost
+2026-12-02 20:10:52,088 | INFO    | E03 | selected calibration: platt
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+D:\dev\python\python3.10.4\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(

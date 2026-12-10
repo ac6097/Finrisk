@@ -1,0 +1,293 @@
+{
+  "model_name": "xgboost",
+  "model_label": "XGBoost",
+  "created_at": "2026-12-02T20:11:23",
+  "features": [
+    "emp_length",
+    "home_ownership",
+    "verification_status",
+    "application_type",
+    "addr_state",
+    "annual_inc",
+    "annual_inc_log",
+    "dti",
+    "loan_to_income",
+    "disposable_income_log",
+    "revol_bal",
+    "revol_util",
+    "fico_mid",
+    "delinq_2yrs",
+    "acc_now_delinq",
+    "delinq_amnt",
+    "inq_last_6mths",
+    "open_acc",
+    "total_acc",
+    "pub_rec",
+    "pub_rec_bankruptcies",
+    "tax_liens",
+    "chargeoff_within_12_mths",
+    "mths_since_last_delinq",
+    "mths_since_last_record",
+    "credit_history_years",
+    "loan_amnt",
+    "term",
+    "purpose"
+  ],
+  "categorical_features": [
+    "emp_length",
+    "home_ownership",
+    "verification_status",
+    "application_type",
+    "addr_state",
+    "term",
+    "purpose"
+  ],
+  "feature_groups": {
+    "A-借款人基本信息": [
+      "emp_length",
+      "home_ownership",
+      "verification_status",
+      "application_type",
+      "addr_state"
+    ],
+    "B-收入与偿债能力": [
+      "annual_inc",
+      "annual_inc_log",
+      "dti",
+      "loan_to_income",
+      "disposable_income_log",
+      "revol_bal",
+      "revol_util"
+    ],
+    "C-历史信用信息": [
+      "fico_mid",
+      "delinq_2yrs",
+      "acc_now_delinq",
+      "delinq_amnt",
+      "inq_last_6mths",
+      "open_acc",
+      "total_acc",
+      "pub_rec",
+      "pub_rec_bankruptcies",
+      "tax_liens",
+      "chargeoff_within_12_mths",
+      "mths_since_last_delinq",
+      "mths_since_last_record",
+      "credit_history_years"
+    ],
+    "D-贷款申请信息": [
+      "loan_amnt",
+      "term",
+      "purpose"
+    ]
+  },
+  "params": {
+    "subsample": 0.8,
+    "scale_pos_weight": 1.0,
+    "reg_lambda": 5.0,
+    "n_estimators": 600,
+    "min_child_weight": 30,
+    "max_depth": 6,
+    "learning_rate": 0.06,
+    "colsample_bytree": 0.8
+  },
+  "calibration": {
+    "method": "platt",
+    "label": "Platt Scaling",
+    "n_fit": 115151,
+    "coef": 0.9706309815898574,
+    "intercept": 0.07346112746654647
+  },
+  "metrics": {
+    "validation_evaluate_uncalibrated": {
+      "n": 28789,
+      "positives": 4371,
+      "default_rate": 0.1518288235089791,
+      "accuracy": 0.8481364410017715,
+      "precision": 0.45454545454545453,
+      "recall": 0.0011439029970258523,
+      "f1": 0.0022820629849383844,
+      "roc_auc": 0.6692135818210325,
+      "pr_auc": 0.252381539676407,
+      "ks": 0.24667044026295698,
+      "brier": 0.1231175077197665,
+      "log_loss": 0.403442586519675,
+      "ece": 0.015626547521534005,
+      "threshold": 0.5,
+      "tn": 24412,
+      "fp": 6,
+      "fn": 4366,
+      "tp": 5,
+      "mean_predicted_pd": 0.13682962849562105
+    },
+    "validation_evaluate_calibrated": {
+      "n": 28789,
+      "positives": 4371,
+      "default_rate": 0.1518288235089791,
+      "accuracy": 0.8482059119802703,
+      "precision": 0.5217391304347826,
+      "recall": 0.002745367192862045,
+      "f1": 0.005461993627674101,
+      "roc_auc": 0.6692135818210325,
+      "pr_auc": 0.252381539676407,
+      "ks": 0.24667044026295698,
+      "brier": 0.12287929429082742,
+      "log_loss": 0.40241693373971227,
+      "ece": 0.007595158928692604,
+      "threshold": 0.5,
+      "tn": 24407,
+      "fp": 11,
+      "fn": 4359,
+      "tp": 12,
+      "mean_predicted_pd": 0.15131269759710092
+    },
+    "test_uncalibrated": {
+      "n": 57575,
+      "positives": 8352,
+      "default_rate": 0.14506296135475466,
+      "accuracy": 0.8549544072948329,
+      "precision": 0.5714285714285714,
+      "recall": 0.0004789272030651341,
+      "f1": 0.0009570522789807393,
+      "roc_auc": 0.679976384013314,
+      "pr_auc": 0.2551127472936046,
+      "ks": 0.2594319143824535,
+      "brier": 0.1178006519539969,
+      "log_loss": 0.3887095092952585,
+      "ece": 0.012168126990982261,
+      "threshold": 0.5,
+      "tn": 49220,
+      "fp": 3,
+      "fn": 8348,
+      "tp": 4,
+      "mean_predicted_pd": 0.13322945356831647
+    },
+    "test_calibrated": {
+      "n": 57575,
+      "positives": 8352,
+      "default_rate": 0.14506296135475466,
+      "accuracy": 0.8549196699956578,
+      "precision": 0.46153846153846156,
+      "recall": 0.0007183908045977011,
+      "f1": 0.001434548714883443,
+      "roc_auc": 0.679976384013314,
+      "pr_auc": 0.2551127472936046,
+      "ks": 0.2594319143824535,
+      "brier": 0.11763149958446784,
+      "log_loss": 0.3881462200315086,
+      "ece": 0.003723335140198153,
+      "threshold": 0.5,
+      "tn": 49216,
+      "fp": 7,
+      "fn": 8346,
+      "tp": 6,
+      "mean_predicted_pd": 0.14749033254972016
+    }
+  },
+  "training": {
+    "n_train": 403028,
+    "n_validation": 115151,
+    "n_test": 57575,
+    "default_rate_train": 0.14555068134223925,
+    "seed": 42,
+    "search_n_iter": 8,
+    "train_seconds": 29.29267450000043,
+    "onehot_min_frequency": 0.002,
+    "winsorize_quantiles": [
+      0.01,
+      0.99
+    ]
+  },
+  "pricing": {
+    "pricing": {
+      "funding_cost_annual": 0.04,
+      "operating_cost_rate": 0.01,
+      "target_profit_rate": 0.02,
+      "annual_rate_bounds": [
+        0.005,
+        0.6
+      ],
+      "solver_tolerance": 1e-08
+    },
+    "lgd": {
+      "base": "estimated",
+      "scenarios": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "min_observed_lgd": 0.05,
+      "max_observed_lgd": 0.95
+    },
+    "ead": {
+      "basis": "loan_amnt"
+    },
+    "hazard": {
+      "assumption": "constant_monthly"
+    },
+    "simulation": {
+      "approval_targets": {
+        "same_approval_rate": 0.6
+      },
+      "profit_filter_min_margin": 0.0
+    }
+  },
+  "lgd": {
+    "definition": "LGD = 1 - (已回收本金 + 回收金额 - 催收费用) / 放款金额，单笔截断于 [0.05, 0.95]",
+    "sample": "训练集内 Charged Off 贷款",
+    "n_defaulted_loans": 58661,
+    "mean": 0.5371865972393205,
+    "median": 0.5585635294117647,
+    "p25": 0.3617357142857144,
+    "p75": 0.7232178181817144,
+    "by_term": {
+      "36": 0.5172278411618996,
+      "60": 0.6239747950511773
+    },
+    "caveat": "回收金额与催收费用为平台最终口径，未折现；该估计反映历史回收结果而非未来情景，定价中使用情景敏感性分析"
+  },
+  "dataset_summary": {
+    "raw_file": "data/raw/accepted_2007_to_2018Q4.csv",
+    "label_definition": {
+      "positive": [
+        "Charged Off",
+        "Default",
+        "Does not meet the credit policy. Status:Charged Off"
+      ],
+      "negative": [
+        "Fully Paid",
+        "Does not meet the credit policy. Status:Fully Paid"
+      ],
+      "excluded": [
+        "Current",
+        "In Grace Period",
+        "Late (16-30 days)",
+        "Late (31-120 days)"
+      ],
+      "maturity_rule": "issue_d + term + 3 个月缓冲 <= 2018-12-31，且状态已结清"
+    },
+    "n_total": 575754,
+    "default_rate": 0.1466494370859777,
+    "n_default": 84434,
+    "train": {
+      "n": 403028,
+      "issue_start": "2007-06",
+      "issue_end": "2015-01"
+    },
+    "validation": 115151,
+    "test": 57575,
+    "annual_inc_cap_train_p999": 504488.50000003586,
+    "seed": 42,
+    "split_rule": "按放款日期（issue_date, id）升序排序后按 70%/20%/10% 顺序切分，验证集内部再随机分为 select/calibrate/evaluate",
+    "limitations": [
+      "仅保留已结清贷款，排除了提前还款与仍在还款样本，存在已结清选择偏差",
+      "时间外推假设特征-违约关系在验证/测试期保持稳定，若宏观环境变化则可能失效",
+      "标签为贷款全生命周期违约，36/60 期时间口径不同，已在风险定价阶段按期限折算月度风险率"
+    ]
+  },
+  "limitations": [
+    "模型仅使用申请/审批时可得信息，int_rate、installment、grade 未进入基础模型",
+    "标签为全生命周期违约，36/60 期时间口径在定价阶段按期限折算",
+    "概率校准在验证集上拟合，测试集仅用于最终评价"
+  ]
+}

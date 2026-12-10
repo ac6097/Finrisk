@@ -1,0 +1,13 @@
+# Runtime-only dependencies (model inference + API + static frontend)
+fastapi==0.127.0
+uvicorn[standard]==0.40.0
+pydantic==2.12.5
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.5.3
+lightgbm==4.6.0
+# CPU-only 发行版：与 xgboost==3.2.0 同一代码版本，但不会拉取 nvidia-* CUDA 依赖，显著减小镜像体积
+xgboost-cpu==3.2.0
+PyYAML==6.0.3

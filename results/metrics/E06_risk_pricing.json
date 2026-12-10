@@ -1,0 +1,243 @@
+{
+  "experiment": "E06_risk_pricing",
+  "calibration": {
+    "comparison": [
+      {
+        "method": "uncalibrated",
+        "brier": 0.1231175077197665,
+        "log_loss": 0.403442586519675,
+        "ece": 0.015626547521534005,
+        "roc_auc": 0.6692135818210325,
+        "ks": 0.24667044026295698,
+        "mean_predicted_pd": 0.13682962849562105,
+        "default_rate": 0.1518288235089791
+      },
+      {
+        "method": "platt",
+        "brier": 0.12289359047927675,
+        "log_loss": 0.4024423672415242,
+        "ece": 0.0078094709214311265,
+        "roc_auc": 0.6692135818210325,
+        "ks": 0.24667044026295698,
+        "mean_predicted_pd": 0.15186294663286565,
+        "default_rate": 0.1518288235089791
+      },
+      {
+        "method": "isotonic",
+        "brier": 0.12295054976342239,
+        "log_loss": 0.4027109060481202,
+        "ece": 0.010087258623580809,
+        "roc_auc": 0.6684108727918966,
+        "ks": 0.2457826857140898,
+        "mean_predicted_pd": 0.15182669789590436,
+        "default_rate": 0.1518288235089791
+      }
+    ],
+    "selected_on_validation": "platt",
+    "deployed": {
+      "method": "platt",
+      "label": "Platt Scaling",
+      "n_fit": 115151,
+      "coef": 0.9706309815898574,
+      "intercept": 0.07346112746654647
+    }
+  },
+  "lgd": {
+    "definition": "LGD = 1 - (已回收本金 + 回收金额 - 催收费用) / 放款金额，单笔截断于 [0.05, 0.95]",
+    "sample": "训练集内 Charged Off 贷款",
+    "n_defaulted_loans": 58661,
+    "mean": 0.5371865972393205,
+    "median": 0.5585635294117647,
+    "p25": 0.3617357142857144,
+    "p75": 0.7232178181817144,
+    "by_term": {
+      "36": 0.5172278411618996,
+      "60": 0.6239747950511773
+    },
+    "caveat": "回收金额与催收费用为平台最终口径，未折现；该估计反映历史回收结果而非未来情景，定价中使用情景敏感性分析"
+  },
+  "expected_loss": [
+    {
+      "statistic": "贷款笔数",
+      "value": 57575.0
+    },
+    {
+      "statistic": "EAD 合计（美元）",
+      "value": 748191600.0
+    },
+    {
+      "statistic": "平均 PD",
+      "value": 0.14749033254972016
+    },
+    {
+      "statistic": "加权平均 PD（按 EAD 权重）",
+      "value": 0.14240063167465905
+    },
+    {
+      "statistic": "基准 LGD（历史估计）",
+      "value": 0.5371865972393205
+    },
+    {
+      "statistic": "预期信用损失合计（美元）",
+      "value": 55106983.357540004
+    },
+    {
+      "statistic": "EL / EAD",
+      "value": 0.07365357130117473
+    },
+    {
+      "statistic": "实际违约率（事后）",
+      "value": 0.14506296135475466
+    }
+  ],
+  "lgd_sensitivity": [
+    {
+      "lgd": 0.4,
+      "label": "情景假设",
+      "el_total": 42617182.58146954,
+      "el_rate": 0.05696025266986363,
+      "mean_single_period_rate": 0.15658647570856893,
+      "amortizing_rate_at_median_pd": 0.08009557221853883,
+      "pricing_status": "ok"
+    },
+    {
+      "lgd": 0.5371865972393205,
+      "label": "历史估计",
+      "el_total": 57233448.23716617,
+      "el_rate": 0.07649571077403992,
+      "mean_single_period_rate": 0.18185988840942782,
+      "amortizing_rate_at_median_pd": 0.08668128201073366,
+      "pricing_status": "ok"
+    },
+    {
+      "lgd": 0.6,
+      "label": "情景假设",
+      "el_total": 63925773.872204304,
+      "el_rate": 0.08544037900479544,
+      "mean_single_period_rate": 0.19343178452072587,
+      "amortizing_rate_at_median_pd": 0.08969680844475628,
+      "pricing_status": "ok"
+    },
+    {
+      "lgd": 0.8,
+      "label": "情景假设",
+      "el_total": 85234365.16293909,
+      "el_rate": 0.11392050533972727,
+      "mean_single_period_rate": 0.23027709333288293,
+      "amortizing_rate_at_median_pd": 0.09929892243120883,
+      "pricing_status": "ok"
+    }
+  ],
+  "pricing_assumptions": {
+    "funding_cost_annual": 0.04,
+    "operating_cost_rate": 0.01,
+    "target_profit_rate": 0.02,
+    "annual_rate_bounds": [
+      0.005,
+      0.6
+    ],
+    "solver_tolerance": 1e-08
+  },
+  "pricing_curve_summary": {
+    "0.4": {
+      "rate_at_pd_5pct": 0.06692141961366525,
+      "rate_at_pd_15pct": 0.08255841244750244,
+      "rate_at_pd_30pct": 0.10999549672379111,
+      "single_at_pd_15pct": 0.15294117647058825
+    },
+    "0.5372": {
+      "rate_at_pd_5pct": 0.06924781784301594,
+      "rate_at_pd_15pct": 0.08994088549803615,
+      "rate_at_pd_30pct": 0.12624182430244407,
+      "single_at_pd_15pct": 0.1771529411764706
+    },
+    "0.6": {
+      "rate_at_pd_5pct": 0.07031268796564888,
+      "rate_at_pd_15pct": 0.09332020856666734,
+      "rate_at_pd_30pct": 0.13367902586602556,
+      "single_at_pd_15pct": 0.18823529411764706
+    },
+    "0.8": {
+      "rate_at_pd_5pct": 0.07370406631620519,
+      "rate_at_pd_15pct": 0.10408310652454211,
+      "rate_at_pd_30pct": 0.15736783781037034,
+      "single_at_pd_15pct": 0.22352941176470587
+    }
+  },
+  "simulated_vs_historical": [
+    {
+      "statistic": "测试集贷款笔数",
+      "value": 57575
+    },
+    {
+      "statistic": "可定价贷款笔数",
+      "value": 57575
+    },
+    {
+      "statistic": "无法定价笔数（超过利率上限）",
+      "value": 0
+    },
+    {
+      "statistic": "模拟年化利率均值（%）",
+      "value": 8.918756869688496
+    },
+    {
+      "statistic": "历史利率均值（%）",
+      "value": 11.24160798957881
+    },
+    {
+      "statistic": "平均差异（模拟-历史，百分点）",
+      "value": -2.3228511198903137
+    },
+    {
+      "statistic": "两者相关系数",
+      "value": 0.5740855305341683
+    },
+    {
+      "statistic": "模拟利率高于历史利率的占比",
+      "value": 0.2525575336517586
+    },
+    {
+      "statistic": "单期模型利率均值（%）",
+      "value": 17.81829557535323
+    },
+    {
+      "statistic": "单期-分期平均差（百分点）",
+      "value": 8.899538705664737
+    },
+    {
+      "statistic": "模拟利率中位数（%）",
+      "value": 8.572312647882443
+    },
+    {
+      "statistic": "模拟利率 P10/P90（%）",
+      "value": "7.01 / 11.30"
+    }
+  ],
+  "term_structure": [
+    {
+      "term_months": 36,
+      "n_loans": 18451,
+      "mean_pd": 0.1483589798761427,
+      "monthly_hazard": 0.004450903539421014,
+      "implied_annual_pd": 0.05212255224875306,
+      "lifecycle_pd": 0.1483589798761427,
+      "sample": "全样本随机 20,000 笔（含训练期，仅用于展示期限折算机制）"
+    },
+    {
+      "term_months": 60,
+      "n_loans": 1549,
+      "mean_pd": 0.2704941894134113,
+      "monthly_hazard": 0.005242674723254903,
+      "implied_annual_pd": 0.06112937533657525,
+      "lifecycle_pd": 0.2704941894134113,
+      "sample": "全样本随机 20,000 笔（含训练期，仅用于展示期限折算机制）"
+    }
+  ],
+  "limitations": [
+    "LGD 为历史回收的静态估计且未折现，不同期限回收率不同",
+    "违约时点缺乏可靠数据，采用恒定月度违约风险率假设",
+    "定价未考虑利率变化对借款人行为（逆向选择、提前还款）的影响",
+    "模拟利率不是市场最优报价，仅用于课程研究与情景分析"
+  ]
+}

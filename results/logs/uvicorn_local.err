@@ -1,0 +1,6 @@
+INFO:     Started server process [26828]
+INFO:     Waiting for application startup.
+2026-12-02 20:15:46,058 | INFO | loading model artefacts ...
+2026-12-02 20:15:47,923 | INFO | model ready: XGBoost | calibration=Platt Scaling
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)

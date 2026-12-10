@@ -1,0 +1,24 @@
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:55: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(

@@ -1,0 +1,35 @@
+{
+  "file": "accepted_2007_to_2018Q4.csv",
+  "file_bytes": 1675133810,
+  "rows": 2260701,
+  "field_count": 151,
+  "duplicate_id_count": 0,
+  "id_values": 2260701,
+  "issue_month_min": "2007-06",
+  "issue_month_max": "2018-12",
+  "status_counts": {
+    "Fully Paid": 1076751,
+    "Charged Off": 268559,
+    "Current": 878317,
+    "Late (31-120 days)": 21467,
+    "In Grace Period": 8436,
+    "Late (16-30 days)": 4349,
+    "Default": 40,
+    "<MISSING>": 33,
+    "Does not meet the credit policy. Status:Fully Paid": 1988,
+    "Does not meet the credit policy. Status:Charged Off": 761
+  },
+  "term_counts": {
+    " 36 months": 1609754,
+    " 60 months": 650914,
+    "<MISSING>": 33
+  },
+  "resolved_rows": 1348099,
+  "mature_eligible_rows": 575754,
+  "mature_default_rate": 0.1466494370859777,
+  "maturity_rule": {
+    "snapshot_date": "2018-12-31",
+    "buffer_months": 3,
+    "description": "issue_d + term + buffer <= snapshot_date 且状态已结清"
+  }
+}

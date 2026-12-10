@@ -1,0 +1,516 @@
+{
+  "experiment": "E05_shap",
+  "method": "TreeSHAP（LightGBM pred_contrib 精确算法；环境无法安装 shap 包，绘图本地实现）",
+  "model": "XGBoost",
+  "n_explained": 5000,
+  "base_value_log_odds": -1.7769967317581177,
+  "base_value_probability": 0.14467437316918255,
+  "importance": [
+    {
+      "feature": "fico_mid",
+      "mean_abs_shap": 0.29189223051071167,
+      "mean_shap": -0.023768939077854156,
+      "share": 0.16043247282505035,
+      "rank": 1
+    },
+    {
+      "feature": "inq_last_6mths",
+      "mean_abs_shap": 0.13646259903907776,
+      "mean_shap": -0.05117125064134598,
+      "share": 0.07500381767749786,
+      "rank": 2
+    },
+    {
+      "feature": "loan_to_income",
+      "mean_abs_shap": 0.13170984387397766,
+      "mean_shap": -0.027849791571497917,
+      "share": 0.0723915696144104,
+      "rank": 3
+    },
+    {
+      "feature": "open_acc",
+      "mean_abs_shap": 0.10768108069896698,
+      "mean_shap": 0.004576117731630802,
+      "share": 0.05918465927243233,
+      "rank": 4
+    },
+    {
+      "feature": "revol_bal",
+      "mean_abs_shap": 0.1058739721775055,
+      "mean_shap": -0.005072757136076689,
+      "share": 0.05819141864776611,
+      "rank": 5
+    },
+    {
+      "feature": "disposable_income_log",
+      "mean_abs_shap": 0.10397015511989594,
+      "mean_shap": -0.010924267582595348,
+      "share": 0.057145025581121445,
+      "rank": 6
+    },
+    {
+      "feature": "term",
+      "mean_abs_shap": 0.10160940140485764,
+      "mean_shap": -0.10160940140485764,
+      "share": 0.05584748834371567,
+      "rank": 7
+    },
+    {
+      "feature": "dti",
+      "mean_abs_shap": 0.10078718513250351,
+      "mean_shap": 0.013528209179639816,
+      "share": 0.05539557337760925,
+      "rank": 8
+    },
+    {
+      "feature": "home_ownership",
+      "mean_abs_shap": 0.09078485518693924,
+      "mean_shap": -0.008736271411180496,
+      "share": 0.04989800229668617,
+      "rank": 9
+    },
+    {
+      "feature": "purpose",
+      "mean_abs_shap": 0.08610536903142929,
+      "mean_shap": -0.019348226487636566,
+      "share": 0.047326020896434784,
+      "rank": 10
+    },
+    {
+      "feature": "addr_state",
+      "mean_abs_shap": 0.08255008608102798,
+      "mean_shap": -0.0021580590400844812,
+      "share": 0.04537193104624748,
+      "rank": 11
+    },
+    {
+      "feature": "revol_util",
+      "mean_abs_shap": 0.07746177166700363,
+      "mean_shap": -0.01864638552069664,
+      "share": 0.04257524758577347,
+      "rank": 12
+    },
+    {
+      "feature": "loan_amnt",
+      "mean_abs_shap": 0.05759690701961517,
+      "mean_shap": 0.005109078716486692,
+      "share": 0.031656939536333084,
+      "rank": 13
+    },
+    {
+      "feature": "total_acc",
+      "mean_abs_shap": 0.057249970734119415,
+      "mean_shap": -0.002486094366759062,
+      "share": 0.031466253101825714,
+      "rank": 14
+    },
+    {
+      "feature": "mths_since_last_delinq",
+      "mean_abs_shap": 0.05652681738138199,
+      "mean_shap": -0.008696241304278374,
+      "share": 0.03106878511607647,
+      "rank": 15
+    },
+    {
+      "feature": "emp_length",
+      "mean_abs_shap": 0.04803292080760002,
+      "mean_shap": 0.00709149707108736,
+      "share": 0.026400292292237282,
+      "rank": 16
+    },
+    {
+      "feature": "credit_history_years",
+      "mean_abs_shap": 0.047559600323438644,
+      "mean_shap": -0.005731326062232256,
+      "share": 0.02614014223217964,
+      "rank": 17
+    },
+    {
+      "feature": "annual_inc",
+      "mean_abs_shap": 0.044032707810401917,
+      "mean_shap": -0.0005649965023621917,
+      "share": 0.024201659485697746,
+      "rank": 18
+    },
+    {
+      "feature": "verification_status",
+      "mean_abs_shap": 0.035575754940509796,
+      "mean_shap": 0.014315281994640827,
+      "share": 0.019553471356630325,
+      "rank": 19
+    },
+    {
+      "feature": "mths_since_last_record",
+      "mean_abs_shap": 0.01940530352294445,
+      "mean_shap": -0.005017124116420746,
+      "share": 0.010665720328688622,
+      "rank": 20
+    },
+    {
+      "feature": "pub_rec_bankruptcies",
+      "mean_abs_shap": 0.011042391881346703,
+      "mean_shap": -0.002654517302289605,
+      "share": 0.006069220136851072,
+      "rank": 21
+    },
+    {
+      "feature": "annual_inc_log",
+      "mean_abs_shap": 0.009379755705595016,
+      "mean_shap": -0.001547228661365807,
+      "share": 0.005155386868864298,
+      "rank": 22
+    },
+    {
+      "feature": "tax_liens",
+      "mean_abs_shap": 0.0059342519380152225,
+      "mean_shap": -0.0023138958495110273,
+      "share": 0.0032616376411169767,
+      "rank": 23
+    },
+    {
+      "feature": "pub_rec",
+      "mean_abs_shap": 0.0055921003222465515,
+      "mean_shap": 0.00011902630649274215,
+      "share": 0.003073581261560321,
+      "rank": 24
+    },
+    {
+      "feature": "delinq_2yrs",
+      "mean_abs_shap": 0.004591857548803091,
+      "mean_shap": 5.708253229386173e-05,
+      "share": 0.00252381875179708,
+      "rank": 25
+    }
+  ],
+  "top_feature_share": 0.42520394921302795,
+  "compare_with_logit": {
+    "spearman_abs_coef_vs_shap": 0.34615384615384615,
+    "p_value": 0.24662526251007164,
+    "sign_agreement": 0.7692307692307693,
+    "n_features": 13
+  },
+  "local": {
+    "low_risk": {
+      "id": "55797583",
+      "pd_raw": 0.005276394076645374,
+      "pd_calibrated": 0.006614267009888344,
+      "log_odds": -5.239219665527344,
+      "top_contributions": [
+        {
+          "feature": "fico_mid",
+          "shap": -1.4897499084472656,
+          "feature_value": 807.0
+        },
+        {
+          "feature": "revol_util",
+          "shap": -0.34026384353637695,
+          "feature_value": 4.0
+        },
+        {
+          "feature": "addr_state",
+          "shap": -0.30182719230651855,
+          "feature_value": "KS"
+        },
+        {
+          "feature": "loan_to_income",
+          "shap": -0.2782660722732544,
+          "feature_value": 0.09
+        },
+        {
+          "feature": "purpose",
+          "shap": -0.22035972774028778,
+          "feature_value": "car"
+        },
+        {
+          "feature": "disposable_income_log",
+          "shap": -0.19008053839206696,
+          "feature_value": 11.19822841866684
+        },
+        {
+          "feature": "inq_last_6mths",
+          "shap": -0.18022948503494263,
+          "feature_value": 0.0
+        },
+        {
+          "feature": "dti",
+          "shap": -0.13169421255588531,
+          "feature_value": 8.75
+        },
+        {
+          "feature": "total_acc",
+          "shap": -0.12675219774246216,
+          "feature_value": 30.0
+        },
+        {
+          "feature": "term",
+          "shap": -0.11910077929496765,
+          "feature_value": "36 months"
+        }
+      ]
+    },
+    "high_risk": {
+      "id": "58493830",
+      "pd_raw": 0.4656159281730652,
+      "pd_calibrated": 0.48494283124630067,
+      "log_odds": -0.13775420188903809,
+      "top_contributions": [
+        {
+          "feature": "fico_mid",
+          "shap": 0.41550779342651367,
+          "feature_value": 662.0
+        },
+        {
+          "feature": "dti",
+          "shap": 0.27262237668037415,
+          "feature_value": 31.33
+        },
+        {
+          "feature": "inq_last_6mths",
+          "shap": 0.2172335982322693,
+          "feature_value": 3.0
+        },
+        {
+          "feature": "revol_bal",
+          "shap": 0.2002047449350357,
+          "feature_value": 2914.0
+        },
+        {
+          "feature": "credit_history_years",
+          "shap": 0.12551353871822357,
+          "feature_value": 5.333333333333333
+        },
+        {
+          "feature": "disposable_income_log",
+          "shap": 0.11033472418785095,
+          "feature_value": 10.14285478533388
+        },
+        {
+          "feature": "home_ownership",
+          "shap": 0.09683257341384888,
+          "feature_value": "RENT"
+        },
+        {
+          "feature": "total_acc",
+          "shap": 0.08009234815835953,
+          "feature_value": 14.0
+        },
+        {
+          "feature": "addr_state",
+          "shap": 0.07600589841604233,
+          "feature_value": "CA"
+        },
+        {
+          "feature": "term",
+          "shap": -0.07286709547042847,
+          "feature_value": "36 months"
+        }
+      ]
+    }
+  },
+  "dependence": {
+    "fico_mid": [
+      {
+        "mean_value": 666.912576,
+        "mean_shap": 0.33393898606300354,
+        "n": 1487
+      },
+      {
+        "mean_value": 677.0,
+        "mean_shap": 0.18388700485229492,
+        "n": 398
+      },
+      {
+        "mean_value": 682.0,
+        "mean_shap": 0.16207900643348694,
+        "n": 379
+      },
+      {
+        "mean_value": 687.0,
+        "mean_shap": 0.09379100054502487,
+        "n": 315
+      },
+      {
+        "mean_value": 694.39547,
+        "mean_shap": 0.006864999886602163,
+        "n": 574
+      },
+      {
+        "mean_value": 704.312373,
+        "mean_shap": -0.1187169998884201,
+        "n": 493
+      },
+      {
+        "mean_value": 714.340686,
+        "mean_shap": -0.25754600763320923,
+        "n": 408
+      },
+      {
+        "mean_value": 728.368313,
+        "mean_shap": -0.4231890141963959,
+        "n": 486
+      },
+      {
+        "mean_value": 766.817391,
+        "mean_shap": -0.9005129933357239,
+        "n": 460
+      }
+    ],
+    "dti": [
+      {
+        "mean_value": 5.037146,
+        "mean_shap": -0.13075700402259827,
+        "n": 501
+      },
+      {
+        "mean_value": 9.05499,
+        "mean_shap": -0.1254190057516098,
+        "n": 499
+      },
+      {
+        "mean_value": 11.833473,
+        "mean_shap": -0.09629400074481964,
+        "n": 501
+      },
+      {
+        "mean_value": 14.345389,
+        "mean_shap": -0.05845699831843376,
+        "n": 501
+      },
+      {
+        "mean_value": 16.679058,
+        "mean_shap": -0.014154000207781792,
+        "n": 499
+      },
+      {
+        "mean_value": 18.99416,
+        "mean_shap": 0.019657999277114868,
+        "n": 500
+      },
+      {
+        "mean_value": 21.47536,
+        "mean_shap": 0.054611001163721085,
+        "n": 500
+      },
+      {
+        "mean_value": 24.379639,
+        "mean_shap": 0.11570200324058533,
+        "n": 499
+      },
+      {
+        "mean_value": 28.06452,
+        "mean_shap": 0.1533609926700592,
+        "n": 500
+      },
+      {
+        "mean_value": 33.81048,
+        "mean_shap": 0.2175550013780594,
+        "n": 500
+      }
+    ],
+    "loan_to_income": [
+      {
+        "mean_value": 0.047044,
+        "mean_shap": -0.2663410007953644,
+        "n": 502
+      },
+      {
+        "mean_value": 0.087145,
+        "mean_shap": -0.15470099449157715,
+        "n": 524
+      },
+      {
+        "mean_value": 0.115628,
+        "mean_shap": -0.1357329934835434,
+        "n": 476
+      },
+      {
+        "mean_value": 0.141957,
+        "mean_shap": -0.10943900048732758,
+        "n": 502
+      },
+      {
+        "mean_value": 0.168919,
+        "mean_shap": -0.07293400168418884,
+        "n": 496
+      },
+      {
+        "mean_value": 0.196409,
+        "mean_shap": -0.03189200162887573,
+        "n": 500
+      },
+      {
+        "mean_value": 0.23189,
+        "mean_shap": -0.005789000075310469,
+        "n": 576
+      },
+      {
+        "mean_value": 0.273195,
+        "mean_shap": 0.08850199729204178,
+        "n": 426
+      },
+      {
+        "mean_value": 0.326722,
+        "mean_shap": 0.1559789925813675,
+        "n": 498
+      },
+      {
+        "mean_value": 0.417884,
+        "mean_shap": 0.27028200030326843,
+        "n": 500
+      }
+    ],
+    "revol_util": [
+      {
+        "mean_value": 11.682306,
+        "mean_shap": -0.16953399777412415,
+        "n": 503
+      },
+      {
+        "mean_value": 25.8586,
+        "mean_shap": -0.08778200298547745,
+        "n": 500
+      },
+      {
+        "mean_value": 34.514257,
+        "mean_shap": -0.08541899919509888,
+        "n": 498
+      },
+      {
+        "mean_value": 42.324308,
+        "mean_shap": -0.060217998921871185,
+        "n": 506
+      },
+      {
+        "mean_value": 49.562675,
+        "mean_shap": -0.038637999445199966,
+        "n": 501
+      },
+      {
+        "mean_value": 56.5096,
+        "mean_shap": -0.01856900006532669,
+        "n": 500
+      },
+      {
+        "mean_value": 63.096976,
+        "mean_shap": -0.0045090001076459885,
+        "n": 496
+      },
+      {
+        "mean_value": 70.5,
+        "mean_shap": 0.02681799978017807,
+        "n": 495
+      },
+      {
+        "mean_value": 79.376494,
+        "mean_shap": 0.06513799726963043,
+        "n": 502
+      },
+      {
+        "mean_value": 91.647082,
+        "mean_shap": 0.188277006149292,
+        "n": 497
+      }
+    ]
+  },
+  "note": "SHAP 反映特征对模型预测的贡献，不等同于因果效应"
+}

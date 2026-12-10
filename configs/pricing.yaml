@@ -1,0 +1,25 @@
+pricing:
+  # 所有比率均为年化/占本金比例，明确区分“资金成本折现率”与“目标利润”
+  funding_cost_annual: 0.040     # cf：资金成本（也作为现金流折现率）
+  operating_cost_rate: 0.010     # co：运营成本，放款时一次性按本金比例扣除
+  target_profit_rate: 0.020      # m：目标预期利润率，按本金比例
+  annual_rate_bounds: [0.005, 0.600]   # 无解判定区间（模拟利率搜索范围）
+  solver_tolerance: 1.0e-8
+
+lgd:
+  # 基准 LGD 由历史已违约贷款的回收数据估计（见 E06），情景分析使用固定假设
+  base: estimated
+  scenarios: [0.40, 0.60, 0.80]
+  min_observed_lgd: 0.05
+  max_observed_lgd: 0.95
+
+ead:
+  basis: loan_amnt               # 单期简化模型中 EAD 取贷款本金
+
+hazard:
+  assumption: constant_monthly   # 缺乏可靠违约时间数据，采用恒定月度违约风险率
+
+simulation:
+  approval_targets:
+    same_approval_rate: 0.60     # 公平对照：相同通过率
+  profit_filter_min_margin: 0.0  # Strategy 4 的收益筛选门槛（验证集确定）

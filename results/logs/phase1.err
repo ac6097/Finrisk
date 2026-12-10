@@ -1,0 +1,78 @@
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\audit.py:86: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = issue + term_months.apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+D:\Finrisk\src\data\build_dataset.py:45: PerformanceWarning: Adding/subtracting object-dtype array to DatetimeArray not vectorized.
+  maturity = frame["issue_date"] + frame["term_months"].apply(
+Traceback (most recent call last):
+  File "D:\Finrisk\scripts\run_pipeline.py", line 108, in run_stages
+    getattr(module, spec["function"])()
+  File "D:\Finrisk\src\data\build_dataset.py", line 110, in build_dataset
+    loans.to_parquet(processed / "loans.parquet", index=False)
+  File "D:\dev\python\python3.10.4\lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "D:\dev\python\python3.10.4\lib\site-packages\pandas\core\frame.py", line 3113, in to_parquet
+    return to_parquet(
+  File "D:\dev\python\python3.10.4\lib\site-packages\pandas\io\parquet.py", line 480, in to_parquet
+    impl.write(
+  File "D:\dev\python\python3.10.4\lib\site-packages\pandas\io\parquet.py", line 190, in write
+    table = self.api.Table.from_pandas(df, **from_pandas_kwargs)
+  File "pyarrow/table.pxi", line 4795, in pyarrow.lib.Table.from_pandas
+  File "D:\dev\python\python3.10.4\lib\site-packages\pyarrow\pandas_compat.py", line 653, in dataframe_to_arrays
+    arrays[i] = maybe_fut.result()
+  File "D:\dev\python\python3.10.4\lib\concurrent\futures\_base.py", line 439, in result
+    return self.__get_result()
+  File "D:\dev\python\python3.10.4\lib\concurrent\futures\_base.py", line 391, in __get_result
+    raise self._exception
+  File "D:\dev\python\python3.10.4\lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\dev\python\python3.10.4\lib\site-packages\pyarrow\pandas_compat.py", line 628, in convert_column
+    raise e
+  File "D:\dev\python\python3.10.4\lib\site-packages\pyarrow\pandas_compat.py", line 622, in convert_column
+    result = pa.array(col, type=type_, from_pandas=True, safe=safe)
+  File "pyarrow/array.pxi", line 365, in pyarrow.lib.array
+  File "pyarrow/array.pxi", line 91, in pyarrow.lib._ndarray_to_array
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+pyarrow.lib.ArrowTypeError: ("Expected bytes, got a 'int' object", 'Conversion failed for column id with type object')

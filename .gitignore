@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 原始数据与处理后数据（体积大，不入库）
+data/raw/
+data/processed/
+*.parquet
+
+# 中间产物
+.tmp/
+models/candidates/
+frontend/node_modules/
+frontend/dist/
+results/logs/*.log
+
+# IDE
+.idea/
+.vscode/

@@ -1,0 +1,72 @@
+project:
+  seed: 42
+
+resources:
+  n_jobs: 4              # 控制 CPU 线程数
+  n_jobs_trees: 4
+
+features:
+  winsorize_quantiles: [0.01, 0.99]
+  onehot_min_frequency: 0.002
+  add_missing_indicator: true
+
+evaluation:
+  ks_bins: 100
+  calibration_bins: 12
+
+search:
+  n_iter: 8
+  cv_folds: 0            # 使用验证集内的模型选择子集，不做交叉验证
+
+models:
+  logistic_regression:
+    enabled: true
+    grid:
+      clf__C: [0.01, 0.1, 1.0]
+      clf__class_weight: [null, balanced]
+      clf__solver: [lbfgs]
+      clf__max_iter: [2000]
+  random_forest:
+    enabled: true
+    grid:
+      clf__n_estimators: [250]
+      clf__max_depth: [10, 16, null]
+      clf__min_samples_leaf: [50, 150]
+      clf__max_features: [sqrt]
+      clf__class_weight: [null, balanced_subsample]
+  xgboost:
+    enabled: true
+    grid:
+      clf__n_estimators: [600]
+      clf__learning_rate: [0.03, 0.06]
+      clf__max_depth: [4, 6]
+      clf__min_child_weight: [10, 30]
+      clf__subsample: [0.8]
+      clf__colsample_bytree: [0.8]
+      clf__reg_lambda: [5.0]
+      clf__scale_pos_weight: [1.0, 2.0]
+  lightgbm:
+    enabled: true
+    grid:
+      clf__n_estimators: [700]
+      clf__learning_rate: [0.03, 0.06]
+      clf__num_leaves: [31, 63]
+      clf__min_child_samples: [30, 80]
+      clf__subsample: [0.8]
+      clf__colsample_bytree: [0.8]
+      clf__reg_lambda: [5.0]
+      clf__scale_pos_weight: [1.0, 2.0]
+
+calibration:
+  methods: [uncalibrated, platt, isotonic]
+
+selection:
+  # 以验证集（模型选择子集）ROC-AUC 为主，KS 为次，用于选择模型；测试集不参与
+  primary_metric: roc_auc
+  secondary_metric: ks
+
+production:
+  models_dir: models
+  artifact: models/production/model.joblib
+  calibrator: models/production/calibrator.joblib
+  metadata: models/production/metadata.json

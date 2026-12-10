@@ -1,0 +1,38 @@
+# 不打包进镜像的内容
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.tmp
+.idea
+.vscode
+
+# 原始数据（1.6 GB）与处理后数据
+data/
+*.csv
+!frontend/public/form_options.json
+
+# 研究实验、图表、日志与报告
+experiments/
+results/
+report/
+tests/
+scripts/
+
+# 训练过程产物：仅保留生产模型
+models/candidates/
+
+# 前端依赖与已构建资源（镜像内重新构建）
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 其他
+Dockerfile
+docker-compose.yaml
+.dockerignore
+README.md

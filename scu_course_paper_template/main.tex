@@ -1,0 +1,383 @@
+% !TEX program = xelatex
+% ============================================================
+%  四川大学 · 研究生课程论文 LaTeX 模板
+%  ----------------------------------------------------------
+%  编译方式：XeLaTeX（Overleaf: Menu → Compiler 选 XeLaTeX；
+%            本模板已附带 latexmkrc，Overleaf 通常会自动识别）
+%  含参考文献的完整编译顺序：
+%      xelatex → bibtex → xelatex → xelatex
+%  排版规范改编自四川大学研究生学位论文模板 scuthesis2020
+%  （https://github.com/kevinleeex/scu_thesis_2020，GPL 协议）
+% ============================================================
+\documentclass[a4paper,UTF8,zihao=-4,fontset=fandol]{ctexart}
+% fontset=fandol：Overleaf / 任意系统免装中文字体即可编译；
+% 本地 Windows 上如想用微软雅黑/宋体，可改为 fontset=windows。
+
+% ---- 编译器保险：本模板只能用 XeLaTeX，误选 pdfLaTeX 时给出中文提示 ----
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{scu-course-paper}
+    {本中文模板必须使用 XeLaTeX 编译，当前检测到的是 pdfLaTeX！\MessageBreak
+     Overleaf：Menu -> Compiler -> 选择 XeLaTeX；\MessageBreak
+     本地编译：使用命令 xelatex main.tex（不要用 pdflatex）}
+    {切换编译器后重新编译即可。}
+\fi
+
+% ----------------- 封面 logo 开关 -----------------
+\newif\ifcolorlogo
+\colorlogotrue          % 彩色川大校徽；需要黑白版改为 \colorlogofalse
+
+% ===================== 宏包 =====================
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.75cm,bottom=3cm,headsep=0.6cm,footskip=1cm}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\captionsetup[figure]{name=图}
+\captionsetup[table]{name=表}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs,longtable,multirow,array}
+\usepackage{enumitem}
+\setlist[itemize]{itemsep=2pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,parsep=0pt,topsep=4pt}
+\usepackage{float}
+
+% 算法（中文标签）
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows,positioning,shapes}
+
+\usepackage{fancyhdr}
+\usepackage[sort&compress]{gbt7714}   % GB/T 7714-2015 参考文献
+\usepackage{hyperref}
+\hypersetup{hidelinks}                % 打印友好，不显示链接彩色框；
+                                      % 想要彩色链接可改为 colorlinks=true
+\usepackage{cleveref}                 % 智能引用：\cref{fig:x} → 图 3-1
+
+% 封面下划线（与学位论文模板同款；xeCJKfntef 仅 XeLaTeX 可用）
+\ifXeTeX\usepackage{xeCJKfntef}\fi
+
+% ===================== 基础格式 =====================
+\linespread{1.5}                       % 1.5 倍行距
+\setlength{\parindent}{2em}           % 首行缩进两字符
+\setlength{\parskip}{2pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% 图表、公式、定理、算法按“节”编号：图 1-1、式 (2-1)
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{algorithm}{section}
+\renewcommand{\theequation}{\arabic{section}-\arabic{equation}}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\renewcommand{\thealgorithm}{\arabic{section}-\arabic{algorithm}}
+
+% 定理类环境
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\renewcommand{\thetheorem}{\arabic{section}-\arabic{theorem}}
+
+% 各级标题：节（三号黑体居中）/ 小节（四号黑体）/ 小小节（小四黑体）
+\ctexset{
+  section/aftername={\hspace{\ccwd}},
+  section={format=\centering\zihao{3}\heiti\bfseries,beforeskip=18pt,afterskip=18pt},
+  subsection/aftername={\hspace{\ccwd}},
+  subsection={format=\raggedright\zihao{4}\heiti\bfseries,beforeskip=18pt,afterskip=6pt},
+  subsubsection/aftername={\hspace{\ccwd}},
+  subsubsection={format=\raggedright\zihao{-4}\heiti\bfseries,beforeskip=12pt,afterskip=6pt},
+  paragraph={format=\raggedright\zihao{-4}\kaishu,beforeskip=6pt,afterskip=0pt}
+}
+\renewcommand{\contentsname}{目\hspace{1em}录}
+
+% 页眉：《课程名称》课程论文；页脚居中页码
+\makeatletter
+\fancypagestyle{scuhead}{%
+  \fancyhf{}%
+  \fancyhead[C]{\zihao{-5}\songti 《\@coursename》课程论文}%
+  \fancyfoot[C]{\zihao{-5}\songti\thepage}%
+  \renewcommand{\headrulewidth}{0.8pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\zihao{-5}\songti\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\makeatother
+\pagestyle{scuhead}
+
+% cleveref 中文引用名
+\crefname{section}{节}{节}
+\Crefname{section}{第}{节}
+\crefname{figure}{图}{图}
+\Crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\Crefname{table}{表}{表}
+\crefname{equation}{式}{式}
+\Crefname{equation}{式}{式}
+\crefname{algorithm}{算法}{算法}
+\Crefname{algorithm}{算法}{算法}
+\creflabelformat{equation}{(#2#1#3)}
+
+% ===================== 封面信息接口 =====================
+\makeatletter
+\newcommand{\papertype}[1]{\def\@papertype{#1}}
+\newcommand{\coursename}[1]{\def\@coursename{#1}}
+\newcommand{\papertitle}[1]{\def\@papertitle{#1}}
+\newcommand{\college}[1]{\def\@college{#1}}
+\newcommand{\majorname}[1]{\def\@majorname{#1}}
+\newcommand{\studentname}[1]{\def\@studentname{#1}}
+\newcommand{\studentid}[1]{\def\@studentid{#1}}
+\newcommand{\teachername}[1]{\def\@teachername{#1}}
+\newcommand{\termpaper}[1]{\def\@term{#1}}
+\def\@papertype{研究生课程论文}
+\def\@coursename{}
+\def\@papertitle{}
+\def\@college{}
+\def\@majorname{}
+\def\@studentname{}
+\def\@studentid{}
+\def\@teachername{}
+\def\@term{}
+
+% 封面填空下划线（与学位论文模板一致）
+\newcommand{\fillinblank}[2]{%
+  \CJKunderline[thickness=0.8pt,depth=0.45em]{\makebox[#1]{#2}}}
+
+\newcommand{\makecover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+      \vspace*{-0.3cm}
+      \ifcolorlogo
+        \includegraphics[width=9.2cm]{figures/SCU_TITLE.png}%
+      \else
+        \includegraphics[width=9.2cm]{figures/SCU_TITLE_BW.png}%
+      \fi
+      \\[1.5cm]
+      {\zihao{1}\heiti\bfseries \@papertype}
+      \\[2.6cm]
+      {\zihao{-3}
+       \renewcommand{\arraystretch}{1.4}
+       \begin{tabular}{@{}r@{\hspace{0.5em}}l@{}}
+         {\heiti\makebox[2.8cm][s]{论文题目：}} & \fillinblank{7.4cm}{\songti\@papertitle}\\
+         {\heiti\makebox[2.8cm][s]{课程名称：}} & \fillinblank{7.4cm}{\songti\@coursename}\\
+         {\heiti\makebox[2.8cm][s]{学　　院：}} & \fillinblank{7.4cm}{\songti\@college}\\
+         {\heiti\makebox[2.8cm][s]{专业名称：}} & \fillinblank{7.4cm}{\songti\@majorname}\\
+         {\heiti\makebox[2.8cm][s]{学生姓名：}} & \fillinblank{7.4cm}{\songti\@studentname}\\
+         {\heiti\makebox[2.8cm][s]{学　　号：}} & \fillinblank{7.4cm}{\songti\@studentid}\\
+         {\heiti\makebox[2.8cm][s]{任课教师：}} & \fillinblank{7.4cm}{\songti\@teachername}\\
+       \end{tabular}}
+      \vfill
+      {\zihao{4}\songti \@term}
+      \vspace{1.0cm}
+    \end{center}
+  \end{titlepage}}
+\makeatother
+
+% ===================== 封面信息（学生填写区） =====================
+\papertype{研究生课程论文}                 % 本科生可改为：本科课程论文
+\coursename{人工智能前沿专题}
+\papertitle{面向时间序列数据的差分隐私生成方法研究}
+\college{计算机学院（软件学院、智能科学与技术学院）}
+\majorname{计算机科学与技术}
+\studentname{张三}
+\studentid{2026XXXXXXXX}
+\teachername{李老师}
+\termpaper{2026—2027 学年第 1 学期}
+% ================================================================
+
+\begin{document}
+
+\makecover
+
+% -------------------- 中文摘要 --------------------
+\thispagestyle{plain}
+\section*{摘\hspace{1em}要}
+
+差分隐私为敏感数据的发布与分析提供了可证明的隐私保证。本文以时间序列数据的隐私保护发布为背景，
+综述差分隐私与生成对抗网络结合的基本思路，并给出一个可运行的论文写作模板示例。
+全文包含问题定义、算法描述、实验图表与参考文献的完整排版范例，
+演示公式（式~\cref{eq:dp}）、图表（图~\cref{fig:demo}、表~\cref{tab:demo}）、
+算法（算法~\cref{alg:demo}）和文献引用~\cite{dwork2006calibrating,goodfellow2014generative}
+的标准写法。作者可直接删除示例内容，替换为自己的论文正文。
+
+\vspace{1em}
+\noindent{\heiti 关键词：}差分隐私；时间序列；生成对抗网络；课程论文模板
+
+% -------------------- 英文摘要（可选，不需要请整段删除） --------------------
+\section*{Abstract}
+
+Differential privacy provides provable privacy guarantees for the release and
+analysis of sensitive data. Taking privacy-preserving release of time series as
+the background, this paper reviews the integration of differential privacy with
+generative adversarial networks, and serves as a compilable writing template.
+Students may delete this English abstract if the course does not require it.
+
+\vspace{1em}
+\noindent\textbf{Keywords:} differential privacy; time series; generative
+adversarial networks; course paper template
+
+% -------------------- 目录（篇幅较短可删除以下两行） --------------------
+\newpage
+\tableofcontents
+
+% ==================== 正文开始 ====================
+\newpage
+
+\section{引言}
+
+随着数据驱动方法在医疗、金融与交通等领域的广泛应用，数据发布过程中的隐私风险日益突出。
+差分隐私~\cite{dwork2006calibrating}通过向查询结果注入校准噪声，使得单条记录的存在与否
+难以从输出中被推断，为隐私保护提供了严格的数学定义。与此同时，生成对抗网络
+~\cite{goodfellow2014generative}展现出拟合复杂数据分布的强大能力，深度残差网络
+~\cite{he2016deep}与注意力机制~\cite{vaswani2017attention}等工作则进一步推动了深度模型的发展。
+将差分隐私与深度生成模型相结合，成为隐私数据发布的重要技术路线。
+
+本文的目的有二：
+\begin{enumerate}
+  \item 简要介绍差分隐私生成方法的问题定义与基本流程；
+  \item 为课程论文提供一份格式规范、可直接编译的 \LaTeX{} 模板。
+\end{enumerate}
+
+\section{相关工作}
+
+差分隐私机制的核心是敏感度与噪声尺度的匹配。文献~\cite{dwork2006calibrating}提出了
+经典的拉普拉斯机制与高斯机制；生成模型方面，文献~\cite{goodfellow2014generative}
+奠定了对抗训练的基本框架。国内教材~\cite{zhou2016machine}对上述机器学习基础有系统介绍。
+现有工作可大致分为两类：
+\begin{itemize}
+  \item \textbf{判别器扰动类}：在判别器的梯度更新中执行裁剪与加噪，代表为 DP-SGD 类方法；
+  \item \textbf{教师集成类}：利用多个互不重叠子集上的教师模型投票聚合实现隐私保护。
+\end{itemize}
+
+\section{方法}
+
+\subsection{问题定义}
+
+\begin{definition}[（$\varepsilon,\delta$）-差分隐私]
+\label{def:dp}
+随机算法 $M$ 满足（$\varepsilon,\delta$）-差分隐私，当且仅当对任意仅相差一条记录的
+相邻数据集 $D,D'$ 与任意输出集合 $S$，有
+\begin{equation}
+  \label{eq:dp}
+  \Pr\!\bigl[M(D)\in S\bigr]
+  \le e^{\varepsilon}\Pr\!\bigl[M(D')\in S\bigr] + \delta .
+\end{equation}
+\end{definition}
+
+由式~\cref{eq:dp}可知，隐私预算 $\varepsilon$ 越小，两份相邻数据集上的输出分布越接近，
+隐私保护越强。下面给出一个直观结论。
+
+\begin{theorem}[高斯机制]
+\label{thm:gaussian}
+设查询 $f$ 的 $\ell_2$-敏感度为 $\Delta f$，则向查询结果添加尺度
+$\sigma \ge \Delta f\sqrt{2\ln(1.25/\delta)}/\varepsilon$ 的高斯噪声，
+可使该机制满足（$\varepsilon,\delta$）-差分隐私。
+\end{theorem}
+
+\begin{proof}
+由高斯分布尾部的次高斯性，结合相邻数据集上分布的散度界
+$D_\alpha\!\left(\mathcal{N}(0,\sigma^2)\,\|\,\mathcal{N}(\Delta f,\sigma^2)\right)
+\le \alpha\Delta f^{2}/(2\sigma^{2})$，对阶数 $\alpha$ 最小化即得结论。
+\end{proof}
+
+\subsection{算法流程}
+
+算法~\cref{alg:demo}给出训练流程的伪代码示例。
+
+\begin{algorithm}[H]
+  \caption{私有生成模型训练流程（示例）}
+  \label{alg:demo}
+  \begin{algorithmic}[1]
+    \Require 训练集 $D$，隐私预算 $\varepsilon$，噪声乘子 $\sigma$，裁剪阈值 $C$
+    \Ensure 生成模型参数 $\theta_G$
+    \State 初始化生成器参数 $\theta_G$ 与判别器参数 $\theta_D$
+    \For{$t = 1$ 到 $T$}
+      \State 从 $D$ 中随机子采样一个批次 $B_t$
+      \State 计算判别器梯度 $g_t \gets \nabla_{\theta_D}\mathcal{L}(B_t)$
+      \State 梯度裁剪 $g_t \gets g_t/\max(1,\|g_t\|_2/C)$
+      \State 加噪并更新 $\theta_D \gets \theta_D - \eta_t(g_t + \mathcal{N}(0,\sigma^2C^2I))$
+      \State 更新生成器 $\theta_G$
+    \EndFor
+    \State \Return $\theta_G$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{实验}
+
+\subsection{实验设置}
+
+实验在三个公开基准数据集上进行，采用 TSTR（合成数据训练、真实数据测试）协议评估效用，
+主要超参数设置如\cref{tab:demo}所示。
+
+\begin{table}[H]
+  \centering
+  \caption{主要超参数设置（示例）}
+  \label{tab:demo}
+  \begin{tabular}{lcccc}
+    \toprule
+    数据集 & 学习率 & 批次大小 & 训练轮数 & 隐私预算 $\varepsilon$ \\
+    \midrule
+    Epileptic Seizure & $1\times10^{-3}$ & 64  & 200 & 4.0 \\
+    Electricity       & $2\times10^{-3}$ & 128 & 150 & 2.0 \\
+    Traffic           & $2\times10^{-3}$ & 128 & 150 & 2.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{结果分析}
+
+\cref{fig:demo}给出一个用 TikZ 直接绘制的示意图，论文中的实际图片请放在
+\texttt{figures/} 目录下，并用 \verb|\includegraphics[width=0.7\textwidth]{figures/xxx.png}| 插入。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.05]
+    \draw[->,thick] (-0.2,0) -- (3.6,0) node[right] {$x$};
+    \draw[->,thick] (0,-1.4) -- (0,1.7) node[above] {$y$};
+    \foreach \x in {0.5,1,1.5,2,2.5,3}
+      \draw (\x,2pt) -- (\x,-2pt) node[below,font=\scriptsize] {\x};
+    \draw[domain=0:3.14,smooth,samples=100,thick]
+      plot (\x,{sin(deg(2*\x))});
+    \draw[dashed] (0,0) -- (3.14,0);
+  \end{tikzpicture}
+  \caption{TikZ 绘制的正弦曲线示例（替换为自己的实验结果图）}
+  \label{fig:demo}
+\end{figure}
+
+\section{结论}
+
+本文以课程论文排版为目标，在四川大学学位论文样式的基础上简化出一套适用于课程报告的
+\LaTeX{} 模板：封面复用川大校徽与下划线信息栏，正文采用川大规范的字体字号与标题层级，
+参考文献遵循 GB/T 7714-2015。学生只需替换封面信息与正文内容即可使用。
+
+% ==================== 参考文献 ====================
+\newpage
+{\zihao{5}
+\bibliographystyle{gbt7714-numerical}
+\bibliography{refs}}
+
+% ==================== 附录（可选，不需要请删除） =====================
+% \appendix
+% \section{补充材料}
+% 附录中的公式、图表编号会自动变为 A-1、图 A-1 等。
+
+\end{document}

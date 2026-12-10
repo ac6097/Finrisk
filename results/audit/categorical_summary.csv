@@ -1,0 +1,115 @@
+﻿field,value,count,share
+loan_status,Fully Paid,1076751,0.476291
+loan_status,Current,878317,0.388515
+loan_status,Charged Off,268559,0.118795
+loan_status,Late (31-120 days),21467,0.009496
+loan_status,In Grace Period,8436,0.003732
+loan_status,Late (16-30 days),4349,0.001924
+loan_status,Does not meet the credit policy. Status:Fully Paid,1988,0.000879
+loan_status,Does not meet the credit policy. Status:Charged Off,761,0.000337
+loan_status,Default,40,1.8e-05
+loan_status,<MISSING>,33,1.5e-05
+term, 36 months,1609754,0.71206
+term, 60 months,650914,0.287926
+term,<MISSING>,33,1.5e-05
+grade,B,663557,0.293518
+grade,C,650053,0.287545
+grade,A,433027,0.191545
+grade,D,324424,0.143506
+grade,E,135639,0.059999
+grade,F,41800,0.01849
+grade,G,12168,0.005382
+grade,<MISSING>,33,1.5e-05
+purpose,debt_consolidation,1277877,0.565257
+purpose,credit_card,516971,0.228677
+purpose,home_improvement,150457,0.066553
+purpose,other,139440,0.06168
+purpose,major_purchase,50445,0.022314
+purpose,medical,27488,0.012159
+purpose,small_business,24689,0.010921
+purpose,car,24013,0.010622
+purpose,vacation,15525,0.006867
+purpose,moving,15403,0.006813
+purpose,house,14136,0.006253
+purpose,wedding,2355,0.001042
+purpose,renewable_energy,1445,0.000639
+purpose,educational,424,0.000188
+purpose,<MISSING>,33,1.5e-05
+home_ownership,MORTGAGE,1111450,0.49164
+home_ownership,RENT,894929,0.395863
+home_ownership,OWN,253057,0.111937
+home_ownership,ANY,996,0.000441
+home_ownership,OTHER,182,8.1e-05
+home_ownership,NONE,54,2.4e-05
+home_ownership,<MISSING>,33,1.5e-05
+verification_status,Source Verified,886231,0.392016
+verification_status,Not Verified,744806,0.329458
+verification_status,Verified,629631,0.278511
+verification_status,<MISSING>,33,1.5e-05
+emp_length,10+ years,748005,0.330873
+emp_length,2 years,203677,0.090095
+emp_length,< 1 year,189988,0.084039
+emp_length,3 years,180753,0.079954
+emp_length,1 year,148403,0.065645
+emp_length,<MISSING>,146940,0.064998
+emp_length,5 years,139698,0.061794
+emp_length,4 years,136605,0.060426
+emp_length,6 years,102628,0.045397
+emp_length,7 years,92695,0.041003
+emp_length,8 years,91914,0.040657
+emp_length,9 years,79395,0.03512
+application_type,Individual,2139958,0.94659
+application_type,Joint App,120710,0.053395
+application_type,<MISSING>,33,1.5e-05
+addr_state,CA,314533,0.139131
+addr_state,NY,186389,0.082447
+addr_state,TX,186335,0.082424
+addr_state,FL,161991,0.071655
+addr_state,IL,91173,0.04033
+addr_state,NJ,83132,0.036773
+addr_state,PA,76939,0.034033
+addr_state,OH,75132,0.033234
+addr_state,GA,74196,0.03282
+addr_state,VA,62954,0.027847
+addr_state,NC,62730,0.027748
+addr_state,MI,58770,0.025996
+addr_state,MD,54008,0.02389
+addr_state,AZ,53777,0.023788
+addr_state,MA,51784,0.022906
+addr_state,CO,48183,0.021313
+addr_state,WA,47060,0.020817
+addr_state,MN,39517,0.01748
+addr_state,IN,37515,0.016594
+addr_state,MO,36084,0.015961
+addr_state,CT,35785,0.015829
+addr_state,TN,35483,0.015696
+addr_state,NV,32657,0.014446
+addr_state,WI,29877,0.013216
+addr_state,SC,28003,0.012387
+addr_state,AL,27284,0.012069
+addr_state,OR,26789,0.01185
+addr_state,LA,25759,0.011394
+addr_state,KY,21887,0.009682
+addr_state,OK,20691,0.009152
+addr_state,KS,19109,0.008453
+addr_state,AR,17074,0.007553
+addr_state,UT,14993,0.006632
+addr_state,MS,12639,0.005591
+addr_state,NM,11986,0.005302
+addr_state,NH,11142,0.004929
+addr_state,HI,10668,0.004719
+addr_state,RI,10005,0.004426
+addr_state,WV,8351,0.003694
+addr_state,NE,7819,0.003459
+addr_state,DE,6458,0.002857
+addr_state,MT,6299,0.002786
+addr_state,DC,5356,0.002369
+addr_state,AK,5231,0.002314
+addr_state,ME,4974,0.0022
+addr_state,VT,4937,0.002184
+addr_state,WY,4748,0.0021
+addr_state,SD,4549,0.002012
+addr_state,ID,4308,0.001906
+addr_state,ND,3591,0.001588
+addr_state,<MISSING>,33,1.5e-05
+addr_state,IA,14,6e-06

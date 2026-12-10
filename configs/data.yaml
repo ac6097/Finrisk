@@ -1,0 +1,58 @@
+project:
+  name: FinRisk
+  title: "从信用风险识别到风险定价"
+  subtitle: "基于可解释机器学习的互联网信贷实证研究"
+  seed: 42
+
+paths:
+  raw_file: data/raw/accepted_2007_to_2018Q4.csv
+  processed_dir: data/processed
+  results_dir: results
+  models_dir: models
+  figures_dir: results/figures
+  tables_dir: results/tables
+  metrics_dir: results/metrics
+  logs_dir: results/logs
+
+audit:
+  chunk_size: 200000
+  raw_bytes: 1675133810   # 原始文件字节数，用于完整性校验（不修改原始数据）
+
+dataset:
+  # LendingClub 数据快照为 2018Q4；用放款日 + 期限 + 缓冲月数 判断结果观察期是否充分
+  snapshot_date: "2018-12-31"
+  maturity_buffer_months: 3
+  max_dti: 100          # dti > 100 视为异常/缺失哨兵值
+  min_annual_inc: 1000  # 年收入过低视为异常记录
+  max_annual_inc_quantile: 0.999
+
+label:
+  positive_statuses:
+    - "Charged Off"
+    - "Default"
+    - "Does not meet the credit policy. Status:Charged Off"
+  negative_statuses:
+    - "Fully Paid"
+    - "Does not meet the credit policy. Status:Fully Paid"
+  excluded_statuses:
+    - "Current"
+    - "In Grace Period"
+    - "Late (16-30 days)"
+    - "Late (31-120 days)"
+
+split:
+  train: 0.70
+  validation: 0.20
+  test: 0.10
+  seed: 42
+  validation_parts:
+    select: 0.50
+    calibrate: 0.25
+    evaluate: 0.25
+
+outputs:
+  dataset: data/processed/loans.parquet
+  outcomes: data/processed/loan_outcomes.parquet
+  field_disposition: results/audit/field_disposition.csv
+  audit_report: results/audit/audit_report.md
+  split_summary: results/tables/T01_split_summary.csv

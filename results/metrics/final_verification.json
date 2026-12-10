@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "check": "原始数据存在且未被修改",
+      "passed": true,
+      "detail": "accepted_2007_to_2018Q4.csv 1,675,133,810 bytes（期望 1,675,133,810）"
+    },
+    {
+      "check": "全部交付文件存在",
+      "passed": true,
+      "detail": "17 个文件均存在"
+    },
+    {
+      "check": "7:2:1 时间划分",
+      "passed": true,
+      "detail": "train=0.7000 val=0.2000 test=0.1000"
+    },
+    {
+      "check": "训练期早于测试期",
+      "passed": true,
+      "detail": "train_end=2015-01 test_start=2015-07"
+    },
+    {
+      "check": "划分互不重叠",
+      "passed": true,
+      "detail": "id 无交集"
+    },
+    {
+      "check": "无数据泄漏字段",
+      "passed": true,
+      "detail": "未使用平台定价/贷后字段"
+    },
+    {
+      "check": "特征与规范一致",
+      "passed": true,
+      "detail": "29 个基础特征"
+    },
+    {
+      "check": "生产模型与元数据一致",
+      "passed": true,
+      "detail": "joblib=XGBClassifier metadata=xgboost"
+    },
+    {
+      "check": "概率校准器可加载且单调",
+      "passed": true,
+      "detail": "method=platt"
+    },
+    {
+      "check": "不同输入得到不同 PD",
+      "passed": true,
+      "detail": "good=0.1308 risky=0.2880"
+    },
+    {
+      "check": "测试集指标合理",
+      "passed": true,
+      "detail": "AUC=0.6800 n=57,575"
+    },
+    {
+      "check": "测试集预测与数据集对齐",
+      "passed": true,
+      "detail": "57,575 条预测"
+    },
+    {
+      "check": "定价时间口径正确",
+      "passed": true,
+      "detail": "60期 生命周期PD=27.05% 折算1年=6.11%"
+    }
+  ],
+  "passed": 13,
+  "total": 13
+}

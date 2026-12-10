@@ -1,0 +1,18 @@
+D:\Finrisk\src\utils\plotting.py:77: UserWarning: Glyph 8722 (\N{MINUS SIGN}) missing from font(s) SimHei.
+  fig.savefig(target, dpi=160, bbox_inches="tight", facecolor="white")
+Traceback (most recent call last):
+  File "D:\Finrisk\scripts\run_pipeline.py", line 108, in run_stages
+    getattr(module, spec["function"])()
+  File "D:\Finrisk\experiments\E06_risk_pricing\run.py", line 171, in run_experiment
+    print(comparison.to_string(index=False))
+UnicodeEncodeError: 'gbk' codec can't encode character '\u2212' in position 187: illegal multibyte sequence
+Traceback (most recent call last):
+  File "D:\Finrisk\scripts\run_pipeline.py", line 108, in run_stages
+    getattr(module, spec["function"])()
+  File "D:\Finrisk\experiments\E07_profit_simulation\run.py", line 154, in run_experiment
+    threshold = float(test["pd_ml"].quantile(quantile))
+  File "D:\dev\python\python3.10.4\lib\site-packages\pandas\core\series.py", line 2881, in quantile
+    validate_percentile(q)
+  File "D:\dev\python\python3.10.4\lib\site-packages\pandas\util\_validators.py", line 337, in validate_percentile
+    raise ValueError(msg)
+ValueError: percentiles should all be in the interval [0, 1]

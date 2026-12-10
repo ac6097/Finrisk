@@ -1,0 +1,518 @@
+{
+  "experiment": "E01_eda",
+  "n_loans": 575754,
+  "default_rate": 0.1466494370859777,
+  "n_default": 84434,
+  "issue_range": [
+    "2007-06",
+    "2015-09"
+  ],
+  "funded_total_usd": 7470422025.0,
+  "mean_loan_amnt": 12995.656738815536,
+  "median_annual_inc": 60000.0,
+  "mean_int_rate": 12.569346717521722,
+  "default_rate_36m": 0.1380024156903408,
+  "default_rate_60m": 0.2527130711273934,
+  "by_year": [
+    {
+      "year": 2007,
+      "loans": 603,
+      "funded_amnt": 4791550.0,
+      "default_rate": 0.2620232172470978,
+      "mean_int_rate": 11.825107794361525,
+      "mean_fico": 691.9668325041459,
+      "share_60m": 0.0
+    },
+    {
+      "year": 2008,
+      "loans": 2393,
+      "funded_amnt": 19975025.0,
+      "default_rate": 0.20727120768909318,
+      "mean_int_rate": 12.061964061847053,
+      "mean_fico": 699.1019640618471,
+      "share_60m": 0.0
+    },
+    {
+      "year": 2009,
+      "loans": 5281,
+      "funded_amnt": 51814750.0,
+      "default_rate": 0.1369058890361674,
+      "mean_int_rate": 12.437246733573188,
+      "mean_fico": 716.9659155462981,
+      "share_60m": 0.0
+    },
+    {
+      "year": 2010,
+      "loans": 12537,
+      "funded_amnt": 126351175.0,
+      "default_rate": 0.14014517029592408,
+      "mean_int_rate": 11.985267607880672,
+      "mean_fico": 715.0417962830023,
+      "share_60m": 0.2696817420435511
+    },
+    {
+      "year": 2011,
+      "loans": 21721,
+      "funded_amnt": 257363650.0,
+      "default_rate": 0.15178859168546568,
+      "mean_int_rate": 12.223365406749227,
+      "mean_fico": 716.991713088716,
+      "share_60m": 0.3508125776897933
+    },
+    {
+      "year": 2012,
+      "loans": 53367,
+      "funded_amnt": 717942625.0,
+      "default_rate": 0.1619727546985965,
+      "mean_int_rate": 13.637787209324115,
+      "mean_fico": 703.3871681001368,
+      "share_60m": 0.1854516836247119
+    },
+    {
+      "year": 2013,
+      "loans": 122925,
+      "funded_amnt": 1749293875.0,
+      "default_rate": 0.14683750254220052,
+      "mean_int_rate": 14.196312955053894,
+      "mean_fico": 697.0512182224934,
+      "share_60m": 0.1830628431970714
+    },
+    {
+      "year": 2014,
+      "loans": 162570,
+      "funded_amnt": 2046040750.0,
+      "default_rate": 0.13726394783785445,
+      "mean_int_rate": 12.465359291382173,
+      "mean_fico": 694.5239496832133,
+      "share_60m": 0.0
+    },
+    {
+      "year": 2015,
+      "loans": 194357,
+      "funded_amnt": 2496848625.0,
+      "default_rate": 0.1491790879669886,
+      "mean_int_rate": 11.422432379590136,
+      "mean_fico": 695.1488214985825,
+      "share_60m": 0.0
+    }
+  ],
+  "by_fico": [
+    {
+      "dimension": "FICO",
+      "band": "<660",
+      "loans": 489,
+      "default_rate": 0.30879345603271985,
+      "mean_loan_amnt": 7222.80163599182
+    },
+    {
+      "dimension": "FICO",
+      "band": "660-680",
+      "loans": 196650,
+      "default_rate": 0.18843122298499873,
+      "mean_loan_amnt": 11420.62929061785
+    },
+    {
+      "dimension": "FICO",
+      "band": "680-700",
+      "loans": 158364,
+      "default_rate": 0.1577504988507489,
+      "mean_loan_amnt": 13070.62163749337
+    },
+    {
+      "dimension": "FICO",
+      "band": "700-720",
+      "loans": 104781,
+      "default_rate": 0.1224363195617526,
+      "mean_loan_amnt": 14194.507830618146
+    },
+    {
+      "dimension": "FICO",
+      "band": "720-740",
+      "loans": 56250,
+      "default_rate": 0.0973688888888889,
+      "mean_loan_amnt": 14765.298222222222
+    },
+    {
+      "dimension": "FICO",
+      "band": "740-760",
+      "loans": 28545,
+      "default_rate": 0.0793483972674724,
+      "mean_loan_amnt": 14678.823787002977
+    },
+    {
+      "dimension": "FICO",
+      "band": "760-780",
+      "loans": 15921,
+      "default_rate": 0.061365492117329314,
+      "mean_loan_amnt": 14016.60856730105
+    },
+    {
+      "dimension": "FICO",
+      "band": "780+",
+      "loans": 14754,
+      "default_rate": 0.047309204283584115,
+      "mean_loan_amnt": 13756.169513352312
+    }
+  ],
+  "by_dti": [
+    {
+      "dimension": "DTI",
+      "band": "0-5",
+      "loans": 31263,
+      "default_rate": 0.11038607939097335,
+      "mean_loan_amnt": 11353.11390461568
+    },
+    {
+      "dimension": "DTI",
+      "band": "5-10",
+      "loans": 83557,
+      "default_rate": 0.11571741445959045,
+      "mean_loan_amnt": 12686.937060928469
+    },
+    {
+      "dimension": "DTI",
+      "band": "10-15",
+      "loans": 123478,
+      "default_rate": 0.12634639368956413,
+      "mean_loan_amnt": 13251.30812776365
+    },
+    {
+      "dimension": "DTI",
+      "band": "15-20",
+      "loans": 127090,
+      "default_rate": 0.14448815799826895,
+      "mean_loan_amnt": 13442.443543945235
+    },
+    {
+      "dimension": "DTI",
+      "band": "20-25",
+      "loans": 103146,
+      "default_rate": 0.16385511798809455,
+      "mean_loan_amnt": 13271.841370484555
+    },
+    {
+      "dimension": "DTI",
+      "band": "25-30",
+      "loans": 65954,
+      "default_rate": 0.182839554841253,
+      "mean_loan_amnt": 13079.802589683719
+    },
+    {
+      "dimension": "DTI",
+      "band": "30-35",
+      "loans": 32351,
+      "default_rate": 0.19650088096194862,
+      "mean_loan_amnt": 12163.726778152144
+    },
+    {
+      "dimension": "DTI",
+      "band": "35-40",
+      "loans": 8915,
+      "default_rate": 0.22804262478968032,
+      "mean_loan_amnt": 10939.988782950084
+    }
+  ],
+  "by_income": [
+    {
+      "dimension": "年收入",
+      "band": "<2.5万",
+      "loans": 21775,
+      "default_rate": 0.21111366245694604,
+      "mean_loan_amnt": 5397.324913892078
+    },
+    {
+      "dimension": "年收入",
+      "band": "2.5-5万",
+      "loans": 167118,
+      "default_rate": 0.17727593676324513,
+      "mean_loan_amnt": 9030.598439426034
+    },
+    {
+      "dimension": "年收入",
+      "band": "5-7.5万",
+      "loans": 179474,
+      "default_rate": 0.1476202681168303,
+      "mean_loan_amnt": 12445.494751328883
+    },
+    {
+      "dimension": "年收入",
+      "band": "7.5-10万",
+      "loans": 102518,
+      "default_rate": 0.12336370198404183,
+      "mean_loan_amnt": 15589.9685908816
+    },
+    {
+      "dimension": "年收入",
+      "band": "10-15万",
+      "loans": 73579,
+      "default_rate": 0.1069055029288248,
+      "mean_loan_amnt": 18221.847266203673
+    },
+    {
+      "dimension": "年收入",
+      "band": "15-25万",
+      "loans": 25214,
+      "default_rate": 0.10272071071626875,
+      "mean_loan_amnt": 21205.171729991274
+    },
+    {
+      "dimension": "年收入",
+      "band": "25万+",
+      "loans": 6072,
+      "default_rate": 0.10111989459815547,
+      "mean_loan_amnt": 24418.021245059288
+    }
+  ],
+  "by_amount": [
+    {
+      "dimension": "贷款金额",
+      "band": "<0.5万",
+      "loans": 64433,
+      "default_rate": 0.1450343767944997,
+      "mean_loan_amnt": 3216.4748653640218
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "0.5-1万",
+      "loans": 170085,
+      "default_rate": 0.1485668930240762,
+      "mean_loan_amnt": 7129.849927977188
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "1-1.5万",
+      "loans": 134664,
+      "default_rate": 0.14252509950692094,
+      "mean_loan_amnt": 11561.5845734569
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "1.5-2万",
+      "loans": 85629,
+      "default_rate": 0.1507666795127819,
+      "mean_loan_amnt": 16500.523479195133
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "2-2.5万",
+      "loans": 62489,
+      "default_rate": 0.14240906399526318,
+      "mean_loan_amnt": 21489.977035958327
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "2.5-3万",
+      "loans": 28546,
+      "default_rate": 0.13959924332656065,
+      "mean_loan_amnt": 26529.758109717648
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "3-3.5万",
+      "loans": 13621,
+      "default_rate": 0.16232288378239484,
+      "mean_loan_amnt": 31001.43161295059
+    },
+    {
+      "dimension": "贷款金额",
+      "band": "3.5万+",
+      "loans": 16287,
+      "default_rate": 0.1609872904770676,
+      "mean_loan_amnt": 35000.0
+    }
+  ],
+  "by_purpose": [
+    {
+      "purpose": "debt_consolidation",
+      "loans": 331183,
+      "default_rate": 0.15411721012250024,
+      "mean_loan_amnt": 13653.570156076852
+    },
+    {
+      "purpose": "credit_card",
+      "loans": 133600,
+      "default_rate": 0.12056137724550899,
+      "mean_loan_amnt": 13710.65494011976
+    },
+    {
+      "purpose": "home_improvement",
+      "loans": 32922,
+      "default_rate": 0.12891075876313712,
+      "mean_loan_amnt": 12408.155640605066
+    },
+    {
+      "purpose": "other",
+      "loans": 31058,
+      "default_rate": 0.17064846416382254,
+      "mean_loan_amnt": 8627.140350312318
+    },
+    {
+      "purpose": "major_purchase",
+      "loans": 12192,
+      "default_rate": 0.12910104986876642,
+      "mean_loan_amnt": 9679.919209317586
+    },
+    {
+      "purpose": "small_business",
+      "loans": 7863,
+      "default_rate": 0.24888719318326338,
+      "mean_loan_amnt": 14527.53719954216
+    },
+    {
+      "purpose": "car",
+      "loans": 6906,
+      "default_rate": 0.1159860990443093,
+      "mean_loan_amnt": 7762.177816391543
+    },
+    {
+      "purpose": "medical",
+      "loans": 6057,
+      "default_rate": 0.17170216278685818,
+      "mean_loan_amnt": 7743.631335644709
+    },
+    {
+      "purpose": "moving",
+      "loans": 4225,
+      "default_rate": 0.19313609467455622,
+      "mean_loan_amnt": 6968.757396449704
+    },
+    {
+      "purpose": "vacation",
+      "loans": 3825,
+      "default_rate": 0.1584313725490196,
+      "mean_loan_amnt": 5668.392156862745
+    },
+    {
+      "purpose": "house",
+      "loans": 2706,
+      "default_rate": 0.17775314116777532,
+      "mean_loan_amnt": 13675.203252032521
+    },
+    {
+      "purpose": "wedding",
+      "loans": 2343,
+      "default_rate": 0.12334613743064447,
+      "mean_loan_amnt": 10448.548868971404
+    }
+  ],
+  "by_grade": [
+    {
+      "grade": "A",
+      "loans": 122341,
+      "default_rate": 0.055394348583058826,
+      "mean_int_rate": 7.302303070924711
+    },
+    {
+      "grade": "B",
+      "loans": 186876,
+      "default_rate": 0.11232582033005843,
+      "mean_int_rate": 11.052960251717716
+    },
+    {
+      "grade": "C",
+      "loans": 152377,
+      "default_rate": 0.17964653458199073,
+      "mean_int_rate": 14.180018637983425
+    },
+    {
+      "grade": "D",
+      "loans": 75415,
+      "default_rate": 0.2325929854803421,
+      "mean_int_rate": 17.30569091029636
+    },
+    {
+      "grade": "E",
+      "loans": 28008,
+      "default_rate": 0.2869537275064267,
+      "mean_int_rate": 20.08297057983433
+    },
+    {
+      "grade": "F",
+      "loans": 9029,
+      "default_rate": 0.3411230479565843,
+      "mean_int_rate": 23.127741721120834
+    },
+    {
+      "grade": "G",
+      "loans": 1708,
+      "default_rate": 0.3711943793911007,
+      "mean_int_rate": 23.90280444964871
+    }
+  ],
+  "by_term": [
+    {
+      "term": "36 months",
+      "loans": 532353,
+      "default_rate": 0.1380024156903408,
+      "mean_int_rate": 12.19443760061463
+    },
+    {
+      "term": "60 months",
+      "loans": 43401,
+      "default_rate": 0.2527130711273934,
+      "mean_int_rate": 17.16795027764337
+    }
+  ],
+  "rate_vs_default": [
+    {
+      "loans": 59119,
+      "mean_int_rate": 6.454633874050644,
+      "default_rate": 0.04162790304301493,
+      "mean_fico": 735.68834046584
+    },
+    {
+      "loans": 59653,
+      "mean_int_rate": 7.919123765778753,
+      "default_rate": 0.07032337015741036,
+      "mean_fico": 714.6683067071228
+    },
+    {
+      "loans": 56156,
+      "mean_int_rate": 9.361822957475605,
+      "default_rate": 0.0925991879763516,
+      "mean_fico": 705.0552923997436
+    },
+    {
+      "loans": 65416,
+      "mean_int_rate": 10.935446832579187,
+      "default_rate": 0.11454384248501896,
+      "mean_fico": 699.1486562920386
+    },
+    {
+      "loans": 48809,
+      "mean_int_rate": 12.05969247474851,
+      "default_rate": 0.13011944518428978,
+      "mean_fico": 693.6222417996681
+    },
+    {
+      "loans": 58182,
+      "mean_int_rate": 12.918676394761267,
+      "default_rate": 0.15453232958647004,
+      "mean_fico": 689.4905469045409
+    },
+    {
+      "loans": 56843,
+      "mean_int_rate": 13.93833418362859,
+      "default_rate": 0.16644089861548475,
+      "mean_fico": 687.6117727776507
+    },
+    {
+      "loans": 58131,
+      "mean_int_rate": 15.21210249264592,
+      "default_rate": 0.19710653523937313,
+      "mean_fico": 684.7645490357985
+    },
+    {
+      "loans": 57116,
+      "mean_int_rate": 17.023489390013307,
+      "default_rate": 0.23231668884375656,
+      "mean_fico": 682.7680860004202
+    },
+    {
+      "loans": 56329,
+      "mean_int_rate": 20.462353317119067,
+      "default_rate": 0.2761455023167463,
+      "mean_fico": 680.6349837561469
+    }
+  ]
+}

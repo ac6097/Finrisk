@@ -1,0 +1,12 @@
+﻿statistic,value
+N,200000
+Events (defaults),28974
+Log-Likelihood,-78194.88165272232
+Null Log-Likelihood,-82741.27888734182
+LR chi2,9092.794469238986
+LR df,23
+LR p-value,0.0
+McFadden Pseudo R2,0.05494714724931604
+AIC,156437.76330544465
+BIC,156682.70904893737
+Dropped collinear columns,joint_app

@@ -1,0 +1,40 @@
+{
+  "raw_file": "data/raw/accepted_2007_to_2018Q4.csv",
+  "label_definition": {
+    "positive": [
+      "Charged Off",
+      "Default",
+      "Does not meet the credit policy. Status:Charged Off"
+    ],
+    "negative": [
+      "Fully Paid",
+      "Does not meet the credit policy. Status:Fully Paid"
+    ],
+    "excluded": [
+      "Current",
+      "In Grace Period",
+      "Late (16-30 days)",
+      "Late (31-120 days)"
+    ],
+    "maturity_rule": "issue_d + term + 3 个月缓冲 <= 2018-12-31，且状态已结清"
+  },
+  "n_total": 575754,
+  "default_rate": 0.1466494370859777,
+  "n_default": 84434,
+  "train": {
+    "n": 403028,
+    "issue_start": "2007-06",
+    "issue_end": "2015-01"
+  },
+  "validation": 115151,
+  "test": 57575,
+  "annual_inc_cap_train_p999": 504488.50000003586,
+  "seed": 42,
+  "split_rule": "按放款日期（issue_date, id）升序排序后按 70%/20%/10% 顺序切分，验证集内部再随机分为 select/calibrate/evaluate",
+  "limitations": [
+    "仅保留已观察到最终状态的贷款，排除仍在还款或状态未确定的样本；Fully Paid 可能包括提前还款，存在选择偏差。",
+    "时间外推假设特征-违约关系在验证/测试期保持稳定，若宏观环境变化则可能失效",
+    "标签为贷款全生命周期违约，36/60 期时间口径不同，已在风险定价阶段按期限折算月度风险率",
+    "按放款时间排序不能保证训练标签在验证或测试放款时已可观测；这是回顾性时间切分，不是严格历史时点回测。"
+  ]
+}

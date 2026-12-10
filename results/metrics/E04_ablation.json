@@ -1,0 +1,184 @@
+{
+  "experiment": "E04_ablation",
+  "model": "xgboost",
+  "feature_groups": {
+    "A-借款人基本信息": [
+      "emp_length",
+      "home_ownership",
+      "verification_status",
+      "application_type",
+      "addr_state"
+    ],
+    "B-收入与偿债能力": [
+      "annual_inc",
+      "annual_inc_log",
+      "dti",
+      "loan_to_income",
+      "disposable_income_log",
+      "revol_bal",
+      "revol_util"
+    ],
+    "C-历史信用信息": [
+      "fico_mid",
+      "delinq_2yrs",
+      "acc_now_delinq",
+      "delinq_amnt",
+      "inq_last_6mths",
+      "open_acc",
+      "total_acc",
+      "pub_rec",
+      "pub_rec_bankruptcies",
+      "tax_liens",
+      "chargeoff_within_12_mths",
+      "mths_since_last_delinq",
+      "mths_since_last_record",
+      "credit_history_years"
+    ],
+    "D-贷款申请信息": [
+      "loan_amnt",
+      "term",
+      "purpose"
+    ],
+    "E-平台已有信用评级": [
+      "grade",
+      "sub_grade"
+    ]
+  },
+  "results": [
+    {
+      "config": "base",
+      "label": "A+B+C+D 完整基础特征",
+      "groups": "A+B+C+D",
+      "n_features": 29,
+      "val_roc_auc": 0.6692135818210325,
+      "val_ks": 0.24667044026295698,
+      "val_pr_auc": 0.252381539676407,
+      "val_brier": 0.1231175077197665,
+      "test_roc_auc": 0.679976384013314,
+      "test_ks": 0.2594319143824535,
+      "test_pr_auc": 0.2551127472936046,
+      "train_seconds": 77.19607839999662,
+      "delta_auc": 0.0,
+      "delta_ks": 0.0,
+      "delta_auc_pct": 0.0
+    },
+    {
+      "config": "without_A",
+      "label": "移除 A 组（借款人基本信息）",
+      "groups": "B+C+D",
+      "n_features": 24,
+      "val_roc_auc": 0.656373844551631,
+      "val_ks": 0.22947056713884217,
+      "val_pr_auc": 0.24024484918197664,
+      "val_brier": 0.12408297468671153,
+      "test_roc_auc": 0.669033541289104,
+      "test_ks": 0.24449985582464911,
+      "test_pr_auc": 0.24240854785690835,
+      "train_seconds": 50.06196610000916,
+      "delta_auc": -0.012839737269401574,
+      "delta_ks": -0.017199873124114806,
+      "delta_auc_pct": -0.01918630705979201
+    },
+    {
+      "config": "without_B",
+      "label": "移除 B 组（收入与偿债能力）",
+      "groups": "A+C+D",
+      "n_features": 22,
+      "val_roc_auc": 0.6516173995731591,
+      "val_ks": 0.22604481704944462,
+      "val_pr_auc": 0.23986731125070776,
+      "val_brier": 0.1243470053060823,
+      "test_roc_auc": 0.6589018795083257,
+      "test_ks": 0.22629715831920766,
+      "test_pr_auc": 0.23516296688094082,
+      "train_seconds": 66.81189279998944,
+      "delta_auc": -0.017596182247873404,
+      "delta_ks": -0.020625623213512356,
+      "delta_auc_pct": -0.026293821174387257
+    },
+    {
+      "config": "without_C",
+      "label": "移除 C 组（历史信用信息）",
+      "groups": "A+B+D",
+      "n_features": 15,
+      "val_roc_auc": 0.6295550158314713,
+      "val_ks": 0.1855575280519513,
+      "val_pr_auc": 0.2224711100660735,
+      "val_brier": 0.1256233158484872,
+      "test_roc_auc": 0.6388190025681075,
+      "test_ks": 0.2015720902440788,
+      "test_pr_auc": 0.22447903890066725,
+      "train_seconds": 65.83799159999762,
+      "delta_auc": -0.03965856598956119,
+      "delta_ks": -0.06111291221100568,
+      "delta_auc_pct": -0.05926144816374492
+    },
+    {
+      "config": "without_D",
+      "label": "移除 D 组（贷款申请信息）",
+      "groups": "A+B+C",
+      "n_features": 26,
+      "val_roc_auc": 0.6655567415893617,
+      "val_ks": 0.24182658400583196,
+      "val_pr_auc": 0.24723413734689803,
+      "val_brier": 0.12327555610215385,
+      "test_roc_auc": 0.676593303275818,
+      "test_ks": 0.2593528626425534,
+      "test_pr_auc": 0.25017211464547595,
+      "train_seconds": 75.18040240000119,
+      "delta_auc": -0.003656840231670788,
+      "delta_ks": -0.004843856257125023,
+      "delta_auc_pct": -0.005464384362493012
+    },
+    {
+      "config": "with_E",
+      "label": "A+B+C+D+E（扩展：加入平台评级）",
+      "groups": "A+B+C+D+E",
+      "n_features": 31,
+      "val_roc_auc": 0.6906438441481871,
+      "val_ks": 0.27715055965236296,
+      "val_pr_auc": 0.2682886907847899,
+      "val_brier": 0.12158167494668667,
+      "test_roc_auc": 0.7015450439873955,
+      "test_ks": 0.2976332377561092,
+      "test_pr_auc": 0.2772562899593782,
+      "train_seconds": 96.11708910000743,
+      "delta_auc": 0.021430262327154614,
+      "delta_ks": 0.03048011938940598,
+      "delta_auc_pct": 0.03202305349039628
+    }
+  ],
+  "baseline": {
+    "val_roc_auc": 0.6692135818210325,
+    "val_ks": 0.24667044026295698,
+    "test_roc_auc": 0.679976384013314
+  },
+  "largest_drop_group": "3",
+  "interpretation": [
+    {
+      "removed": "移除 C 组（历史信用信息）",
+      "delta_auc": -0.03965856598956119,
+      "delta_ks": -0.06111291221100568
+    },
+    {
+      "removed": "移除 B 组（收入与偿债能力）",
+      "delta_auc": -0.017596182247873404,
+      "delta_ks": -0.020625623213512356
+    },
+    {
+      "removed": "移除 A 组（借款人基本信息）",
+      "delta_auc": -0.012839737269401574,
+      "delta_ks": -0.017199873124114806
+    },
+    {
+      "removed": "移除 D 组（贷款申请信息）",
+      "delta_auc": -0.003656840231670788,
+      "delta_ks": -0.004843856257125023
+    }
+  ],
+  "platform_rating_extension": {
+    "delta_auc": 0.021430262327154614,
+    "delta_ks": 0.03048011938940598,
+    "note": "平台评级是平台已有定价与评级的综合结果，加入后性能提升反映其信息含量，但不用于自主定价模型"
+  }
+}

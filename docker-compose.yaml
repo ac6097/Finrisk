@@ -1,0 +1,29 @@
+name: finrisk
+
+services:
+  finrisk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: finrisk-app:1.0.0
+    container_name: finrisk-app
+    ports:
+      # 仅绑定本机回环地址；宿主机端口可通过 FINRISK_PORT 覆盖（默认 6666 -> 容器 8000）
+      # 若浏览器因 ERR_UNSAFE_PORT 拒绝 6666，可用：$env:FINRISK_PORT=6688; docker compose up -d
+      - "127.0.0.1:${FINRISK_PORT:-6666}:8000"
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - finrisk-net
+
+networks:
+  finrisk-net:
+    name: finrisk-net
+    driver: bridge
